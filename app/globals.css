@@ -1975,3 +1975,142 @@ html[data-theme="light"] .paragraph-panel {
     font-size: 9px;
   }
 }
+
+/* Initial portfolio loader */
+.portfolio-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: var(--ink);
+  color: var(--white);
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+
+.portfolio-loader-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-mark {
+  width: 200px;
+  height: 66px;
+}
+
+.portfolio-loader .wrapper {
+  position: relative;
+  z-index: 1;
+  width: 200px;
+  height: 60px;
+}
+
+.portfolio-loader .circle {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  transform-origin: 50%;
+  animation: portfolio-loader-bounce 500ms alternate infinite ease;
+}
+
+.portfolio-loader .circle:nth-child(2) {
+  left: 45%;
+  animation-delay: 200ms;
+}
+
+.portfolio-loader .circle:nth-child(3) {
+  right: 15%;
+  left: auto;
+  animation-delay: 300ms;
+}
+
+.portfolio-loader .shadow {
+  position: absolute;
+  top: 62px;
+  left: 15%;
+  z-index: -1;
+  width: 20px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(247, 247, 244, 0.35);
+  filter: blur(1px);
+  transform-origin: 50%;
+  animation: portfolio-loader-shadow 500ms alternate infinite ease;
+}
+
+.portfolio-loader .shadow:nth-child(5) {
+  left: 45%;
+  animation-delay: 200ms;
+}
+
+.portfolio-loader .shadow:nth-child(6) {
+  right: 15%;
+  left: auto;
+  animation-delay: 300ms;
+}
+
+.loader-caption {
+  color: rgba(247, 247, 244, 0.62);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.loader-caption span {
+  margin-inline: 5px;
+  color: var(--accent-bright);
+}
+
+@keyframes portfolio-loader-bounce {
+  0% {
+    top: 60px;
+    height: 5px;
+    border-radius: 50px 50px 25px 25px;
+    transform: scaleX(1.7);
+  }
+
+  40% {
+    height: 20px;
+    border-radius: 50%;
+    transform: scaleX(1);
+  }
+
+  100% {
+    top: 0;
+  }
+}
+
+@keyframes portfolio-loader-shadow {
+  0% {
+    transform: scaleX(1.5);
+  }
+
+  40% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: scaleX(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-loader {
+    transition-duration: 1ms;
+  }
+
+  .portfolio-loader .circle,
+  .portfolio-loader .shadow {
+    animation: none;
+  }
+}

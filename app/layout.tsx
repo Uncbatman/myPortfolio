@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Kanit } from "next/font/google";
+import PortfolioLoader from "./PortfolioLoader";
 import "./globals.css";
 
 const kanit = Kanit({
@@ -46,6 +47,7 @@ export default function RootLayout({
         <Script id="portfolio-theme-init" strategy="beforeInteractive">
           {`(function(){try{var theme=localStorage.getItem("adam-portfolio-theme");if(theme==="light"||theme==="dark"){document.documentElement.dataset.theme=theme;}}catch(_){}})();`}
         </Script>
+        <PortfolioLoader />
         {children}
       </body>
     </html>
