@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0c0c0c;
-  --paper: #f2f2f2;
-  --white: #f8f8f8;
-  --muted: #a6a6a6;
-  --muted-dark: #575752;
-  --rule: rgba(247, 247, 244, 0.2);
-  --rule-dark: rgba(12, 12, 12, 0.18);
-  --accent: #b5b5b5;
-  --accent-bright: #e0e0e0;
+  --ink: #0b0b0f;
+  --paper: #f6f4ef;
+  --white: #f2efe8;
+  --muted: #8a8791;
+  --muted-dark: #77736b;
+  --rule: rgba(242, 239, 232, 0.09);
+  --rule-dark: rgba(21, 20, 26, 0.18);
+  --accent: #ff6b3d;
+  --accent-bright: #ff6b3d;
   --paragraph-paper: #ffffff;
   --paragraph-ink: #141414;
   --font-editorial: var(--font-kanit), "Arial Narrow", Arial, sans-serif;
@@ -1611,6 +1611,8 @@ button:focus-visible {
 
 .theme-toggle {
   display: inline-grid;
+  position: relative;
+  z-index: 1200;
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
@@ -1637,6 +1639,93 @@ button:focus-visible {
   border-radius: 50%;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
   transition: transform 180ms ease;
+}
+
+.theme-flask-icon {
+  display: block;
+  overflow: visible;
+  transition: transform 180ms ease;
+}
+
+.theme-toggle:hover .theme-flask-icon {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.ink-theme-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--ink-origin-x) var(--ink-origin-y),
+      var(--ink-target) 0 58%,
+      transparent 58.5%),
+    var(--ink-target);
+  pointer-events: none;
+  clip-path: circle(0 at var(--ink-origin-x) var(--ink-origin-y));
+  opacity: 1;
+  isolation: isolate;
+}
+
+.ink-theme-overlay::before,
+.ink-theme-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+}
+
+.ink-theme-overlay::before {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.12) 0 1px, transparent 4px),
+    radial-gradient(circle at 72% 68%, rgba(255, 255, 255, 0.09) 0 2px, transparent 7px),
+    radial-gradient(circle at var(--ink-origin-x) var(--ink-origin-y),
+      transparent 0 45%,
+      rgba(0, 0, 0, 0.08) 46%,
+      transparent 58%);
+  background-size: 37px 43px, 61px 53px, 100% 100%;
+  opacity: 0.8;
+  mix-blend-mode: overlay;
+  animation: ink-grain-drift 520ms steps(5, end) both;
+}
+
+.ink-theme-overlay::after {
+  background:
+    radial-gradient(circle at var(--ink-origin-x) var(--ink-origin-y),
+      var(--ink-target) 0 8%,
+      transparent 8.5%);
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+.ink-theme-overlay.is-active {
+  clip-path: circle(155vmax at var(--ink-origin-x) var(--ink-origin-y));
+  transition: clip-path 680ms cubic-bezier(0.3, 0.72, 0.22, 1);
+}
+
+@keyframes ink-grain-drift {
+  0% {
+    transform: translate3d(-1.5%, 1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1%, -1.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-0.5%, 0.5%, 0) scale(1);
+  }
+}
+
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 520ms ease,
+    border-color 520ms ease,
+    color 520ms ease,
+    fill 520ms ease,
+    stroke 520ms ease,
+    box-shadow 520ms ease !important;
 }
 
 .marquee-track-forward {
@@ -1703,15 +1792,15 @@ button:focus-visible {
 
 html[data-theme="light"] {
   color-scheme: light;
-  --ink: #f5f5f5;
-  --paper: #e7e7e7;
-  --white: #171716;
-  --muted: #5d5d5d;
-  --muted-dark: #595959;
-  --rule: rgba(12, 12, 12, 0.18);
-  --rule-dark: rgba(12, 12, 12, 0.16);
-  --accent: #686865;
-  --accent-bright: #555552;
+  --ink: #f6f4ef;
+  --paper: #fdfbf7;
+  --white: #15141a;
+  --muted: #77736b;
+  --muted-dark: #3b3940;
+  --rule: rgba(21, 20, 26, 0.1);
+  --rule-dark: rgba(21, 20, 26, 0.18);
+  --accent: #d4471f;
+  --accent-bright: #d4471f;
 }
 
 html[data-theme="light"] .hero-film,
