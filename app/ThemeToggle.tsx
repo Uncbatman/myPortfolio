@@ -3,9 +3,73 @@
 import { useEffect, useRef, useState } from "react";
 
 const THEME_STORAGE_KEY = "adam-portfolio-theme";
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+let inkFilterSequence = 0;
+
+function createInkOverlay(x: number, y: number, target: "light" | "dark") {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const radius =
+    Math.max(
+      Math.hypot(x, y),
+      Math.hypot(width - x, y),
+      Math.hypot(x, height - y),
+      Math.hypot(width - x, height - y),
+    ) + 96;
+  const filterId = `ink-bleed-filter-${++inkFilterSequence}`;
+  const overlay = document.createElementNS(SVG_NAMESPACE, "svg");
+  overlay.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  overlay.setAttribute("preserveAspectRatio", "none");
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.classList.add("ink-theme-overlay");
+  overlay.style.setProperty("--ink-target", target === "light" ? "#f6f4ef" : "#0b0b0f");
+  overlay.style.setProperty("--ink-radius", `${radius}px`);
+
+  const definitions = document.createElementNS(SVG_NAMESPACE, "defs");
+  const filter = document.createElementNS(SVG_NAMESPACE, "filter");
+  filter.id = filterId;
+  filter.setAttribute("filterUnits", "userSpaceOnUse");
+  filter.setAttribute("primitiveUnits", "userSpaceOnUse");
+  filter.setAttribute("x", "-80");
+  filter.setAttribute("y", "-80");
+  filter.setAttribute("width", `${width + 160}`);
+  filter.setAttribute("height", `${height + 160}`);
+
+  const broadNoise = document.createElementNS(SVG_NAMESPACE, "feTurbulence");
+  broadNoise.setAttribute("type", "fractalNoise");
+  broadNoise.setAttribute("baseFrequency", "0.014 0.021");
+  broadNoise.setAttribute("numOctaves", "3");
+  broadNoise.setAttribute("seed", String(inkFilterSequence));
+  broadNoise.setAttribute("result", "broadNoise");
+
+  const broadSpread = document.createElementNS(SVG_NAMESPACE, "feDisplacementMap");
+  broadSpread.setAttribute("in", "SourceGraphic");
+  broadSpread.setAttribute("in2", "broadNoise");
+  broadSpread.setAttribute("scale", "68");
+  broadSpread.setAttribute("xChannelSelector", "R");
+  broadSpread.setAttribute("yChannelSelector", "G");
+  broadSpread.setAttribute("result", "inkEdge");
+
+  const feather = document.createElementNS(SVG_NAMESPACE, "feGaussianBlur");
+  feather.setAttribute("in", "inkEdge");
+  feather.setAttribute("stdDeviation", "1.4");
+
+  filter.append(broadNoise, broadSpread, feather);
+  definitions.appendChild(filter);
+
+  const ink = document.createElementNS(SVG_NAMESPACE, "circle");
+  ink.setAttribute("cx", `${x}`);
+  ink.setAttribute("cy", `${y}`);
+  ink.setAttribute("filter", `url(#${filterId})`);
+
+  overlay.append(definitions, ink);
+  return overlay;
+}
 
 export default function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const transitionTimerRef = useRef<number | null>(null);
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
@@ -20,37 +84,49 @@ export default function ThemeToggle() {
       attributeFilter: ["data-theme"],
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      document.querySelector(".ink-theme-overlay")?.remove();
+      document.documentElement.classList.remove("theme-fade");
+    };
   }, []);
 
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const activeOverlay = document.querySelector(".ink-theme-overlay");
+
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+    activeOverlay?.remove();
 
     if (reduceMotion) {
+      root.classList.remove("theme-fade");
       root.dataset.theme = nextTheme;
     } else {
       const button = buttonRef.current ?? event.currentTarget;
       const rect = button.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
-      const overlay = document.createElement("span");
-      overlay.className = "ink-theme-overlay";
-      overlay.style.setProperty("--ink-origin-x", `${x}px`);
-      overlay.style.setProperty("--ink-origin-y", `${y}px`);
-      overlay.style.setProperty("--ink-target", nextTheme === "light" ? "#f6f4ef" : "#0b0b0f");
+      const overlay = createInkOverlay(x, y, nextTheme);
       document.body.appendChild(overlay);
 
       root.classList.add("theme-fade");
       root.dataset.theme = nextTheme;
-      void overlay.offsetWidth;
+      void overlay.getBoundingClientRect();
       overlay.classList.add("is-active");
 
-      window.setTimeout(() => {
+      transitionTimerRef.current = window.setTimeout(() => {
         root.classList.remove("theme-fade");
         overlay.remove();
-      }, 720);
+        transitionTimerRef.current = null;
+      }, 1600);
     }
 
     try {
