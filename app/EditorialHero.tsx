@@ -44,7 +44,7 @@ export default function EditorialHero() {
             />
           </p>
           <p className="hero-intro paragraph-panel">
-            I build clear websites and practical tools that make it easy for clients to choose you.
+            I design websites that work. More than that, I just love creating tools that help me work better, possibly you too. Reach out, let&apos;s see how we can help each other.
           </p>
           <div className="hero-actions">
             <a className="button button-light" href="https://wa.me/254792120237">
