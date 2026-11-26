@@ -1632,15 +1632,6 @@ button:focus-visible {
   color: var(--accent-bright);
 }
 
-.theme-toggle-mark {
-  width: 14px;
-  height: 14px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-  transition: transform 180ms ease;
-}
-
 .theme-flask-icon {
   display: block;
   overflow: visible;
