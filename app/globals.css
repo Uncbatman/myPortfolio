@@ -1662,19 +1662,6 @@ button:focus-visible {
   transition: r 1.45s cubic-bezier(0.25, 0.6, 0.25, 1) !important;
 }
 
-html.theme-fade,
-html.theme-fade *,
-html.theme-fade *::before,
-html.theme-fade *::after {
-  transition:
-    background-color 520ms ease,
-    border-color 520ms ease,
-    color 520ms ease,
-    fill 520ms ease,
-    stroke 520ms ease,
-    box-shadow 520ms ease !important;
-}
-
 .marquee-track-forward {
   animation: marquee-forward 54s linear infinite;
 }

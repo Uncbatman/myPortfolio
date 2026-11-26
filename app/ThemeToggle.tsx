@@ -5,9 +5,19 @@ import { useEffect, useRef, useState } from "react";
 const THEME_STORAGE_KEY = "adam-portfolio-theme";
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 
+type Theme = "light" | "dark";
+
 let inkFilterSequence = 0;
 
-function createInkOverlay(x: number, y: number, target: "light" | "dark") {
+function persistTheme(theme: Theme) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // The visual theme still works when storage is unavailable.
+  }
+}
+
+function createInkOverlay(x: number, y: number, target: Theme) {
   const width = window.innerWidth;
   const height = window.innerHeight;
   const radius =
@@ -70,6 +80,7 @@ function createInkOverlay(x: number, y: number, target: "light" | "dark") {
 export default function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const transitionTimerRef = useRef<number | null>(null);
+  const pendingThemeRef = useRef<Theme | null>(null);
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
@@ -89,51 +100,63 @@ export default function ThemeToggle() {
       if (transitionTimerRef.current !== null) {
         window.clearTimeout(transitionTimerRef.current);
       }
+      pendingThemeRef.current = null;
       document.querySelector(".ink-theme-overlay")?.remove();
-      document.documentElement.classList.remove("theme-fade");
     };
   }, []);
 
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
-    const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+    const currentTheme: Theme = root.dataset.theme === "light" ? "light" : "dark";
+    const nextTheme: Theme = currentTheme === "light" ? "dark" : "light";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const activeOverlay = document.querySelector(".ink-theme-overlay");
+    const activeOverlay = document.querySelector<SVGSVGElement>(".ink-theme-overlay");
 
     if (transitionTimerRef.current !== null) {
       window.clearTimeout(transitionTimerRef.current);
       transitionTimerRef.current = null;
     }
-    activeOverlay?.remove();
+    if (activeOverlay) {
+      pendingThemeRef.current = null;
+      activeOverlay.remove();
+      return;
+    }
 
     if (reduceMotion) {
-      root.classList.remove("theme-fade");
       root.dataset.theme = nextTheme;
-    } else {
-      const button = buttonRef.current ?? event.currentTarget;
-      const rect = button.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const overlay = createInkOverlay(x, y, nextTheme);
-      document.body.appendChild(overlay);
-
-      root.classList.add("theme-fade");
-      root.dataset.theme = nextTheme;
-      void overlay.getBoundingClientRect();
-      overlay.classList.add("is-active");
-
-      transitionTimerRef.current = window.setTimeout(() => {
-        root.classList.remove("theme-fade");
-        overlay.remove();
-        transitionTimerRef.current = null;
-      }, 1600);
+      persistTheme(nextTheme);
+      return;
     }
 
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch {
-      // The visual theme still works when storage is unavailable.
-    }
+    const button = buttonRef.current ?? event.currentTarget;
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const overlay = createInkOverlay(x, y, nextTheme);
+    const ink = overlay.querySelector("circle");
+    if (!ink) throw new Error("Ink overlay circle is missing");
+    document.body.appendChild(overlay);
+
+    pendingThemeRef.current = nextTheme;
+    void overlay.getBoundingClientRect();
+    overlay.classList.add("is-active");
+
+    const finishTransition = () => {
+      if (!overlay.isConnected || pendingThemeRef.current !== nextTheme) return;
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      transitionTimerRef.current = null;
+      pendingThemeRef.current = null;
+      root.dataset.theme = nextTheme;
+      persistTheme(nextTheme);
+      overlay.remove();
+    };
+
+    ink.addEventListener("transitionend", (transitionEvent) => {
+      if (transitionEvent.propertyName === "r") finishTransition();
+    });
+    transitionTimerRef.current = window.setTimeout(finishTransition, 1700);
   };
 
   return (
