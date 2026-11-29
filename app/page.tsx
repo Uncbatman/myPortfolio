@@ -46,11 +46,57 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="data-analyst-section page-section" id="data-analyst" aria-labelledby="data-analyst-title">
+        <div className="section-shell">
+          <div className="data-analyst-heading">
+            <div className="section-index">
+              <span>02</span>
+              <span>DATA ANALYSIS</span>
+            </div>
+            <div>
+              <p className="section-eyebrow">DATA ANALYST / AI-ASSISTED DATA</p>
+              <h2 className="editorial-heading" id="data-analyst-title">I&apos;m a data analyst.</h2>
+              <p className="data-analyst-summary paragraph-panel">
+                I&apos;m an entry-level data analyst with a background in data annotation, translation, and quality-focused remote work. I use Excel, Google Sheets, SQL, and Python to clean, organize, and interpret data—with careful human review of AI-assisted insights.
+              </p>
+            </div>
+          </div>
+
+          <div className="data-analyst-content">
+            <div className="data-analyst-details">
+              <p className="aside-label">TOOLS &amp; FOCUS</p>
+              <ul className="data-analyst-skills">
+                <li>Microsoft Excel</li>
+                <li>Google Sheets</li>
+                <li>SQL</li>
+                <li>Python</li>
+                <li>Data cleaning &amp; validation</li>
+                <li>Reporting &amp; visualization</li>
+                <li>AI-assisted research</li>
+              </ul>
+              <div className="data-analyst-links">
+                <a
+                  className="button button-light"
+                  href="/adam-mbori-data-analyst-cv.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  OPEN FULL CV <span aria-hidden="true">↗</span>
+                </a>
+                <a className="data-analyst-download" href="/adam-mbori-data-analyst-cv.pdf" download>
+                  DOWNLOAD PDF <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="services-section page-section" id="services" aria-labelledby="services-title">
         <div className="section-shell">
           <div className="services-heading-row">
             <div className="section-index section-index-dark">
-              <span>02</span>
+              <span>03</span>
               <span>WHAT I LOVE TO BUILD</span>
             </div>
             <p className="services-heading-note">WEB DESIGN / DIGITAL EXPERIENCES</p>
@@ -81,7 +127,7 @@ export default function Home() {
       <section className="work-section page-section" id="work" aria-labelledby="work-title">
         <div className="section-shell work-heading">
           <div className="section-index">
-            <span>03</span>
+            <span>04</span>
             <span>INTERACTIVE WEBSITE PREVIEW</span>
           </div>
           <div className="work-title-row">
@@ -98,7 +144,7 @@ export default function Home() {
       <section className="contact-section page-section" id="contact" aria-labelledby="contact-title">
         <div className="section-shell contact-layout">
           <div className="section-index">
-            <span>04</span>
+            <span>05</span>
             <span>THE NEXT IDEA</span>
           </div>
           <div className="contact-copy">
