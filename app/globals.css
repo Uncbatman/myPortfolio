@@ -258,13 +258,21 @@ button:focus-visible {
   min-height: 0.88em;
 }
 
+.hero-credentials {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(17px, 2.2vw, 26px);
+}
+
 .hero-credential {
   display: flex;
   width: fit-content;
   max-width: 100%;
   align-items: center;
   gap: 12px;
-  margin-top: clamp(17px, 2.2vw, 26px);
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: rgba(247, 247, 244, 0.045);
@@ -1441,6 +1449,10 @@ button:focus-visible {
   .hero-credential {
     gap: 8px;
     padding-right: 8px;
+  }
+
+  .hero-credentials {
+    gap: 8px;
   }
 
   .hero-credential-copy small {

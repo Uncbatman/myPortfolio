@@ -26,28 +26,54 @@ export default function EditorialHero() {
           <h1 className="hero-name">
             <TypewriterText text="Adam Mbori" className="hero-name-type" speed={74} delay={180} />
           </h1>
-          <div className="hero-credential">
-            <a
-              className="hero-credential-badge"
-              href="https://academy.claude.com/verify/a15f6452dea82e3de919a28eef258303"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Verify Adam Mbori's Claude Academy AI Fluency badge"
-            >
-              <span className="hero-credential-mark" aria-hidden="true">✳</span>
-              <span className="hero-credential-copy">
-                <strong>AI FLUENCY</strong>
-                <small>CLAUDE ACADEMY</small>
-              </span>
-            </a>
-            <a
-              className="hero-credential-document"
-              href="/claude-academy-ai-fluency-certificate.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              VIEW BADGE <span aria-hidden="true">↗</span>
-            </a>
+          <div className="hero-credentials">
+            <div className="hero-credential">
+              <a
+                className="hero-credential-badge"
+                href="https://academy.claude.com/verify/a15f6452dea82e3de919a28eef258303"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Verify Adam Mbori's Claude Academy AI Fluency badge"
+              >
+                <span className="hero-credential-mark" aria-hidden="true">✳</span>
+                <span className="hero-credential-copy">
+                  <strong>AI FLUENCY</strong>
+                  <small>CLAUDE ACADEMY</small>
+                </span>
+              </a>
+              <a
+                className="hero-credential-document"
+                href="/claude-academy-ai-fluency-certificate.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                VIEW BADGE <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="hero-credential">
+              <a
+                className="hero-credential-badge"
+                href="https://academy.claude.com/verify/bc6324fd98d07c38a265b7816d13aa74"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Verify Adam Mbori's Claude Code 101 badge"
+              >
+                <span className="hero-credential-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span className="hero-credential-copy">
+                  <strong>CLAUDE CODE 101</strong>
+                  <small>CLAUDE ACADEMY</small>
+                </span>
+              </a>
+              <a
+                className="hero-credential-document"
+                href="/claude-academy-claude-code-101-certificate.pdf"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View Adam Mbori's Claude Code 101 badge PDF"
+              >
+                VIEW BADGE <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
           <p className="hero-role">
             <TypewriterText
