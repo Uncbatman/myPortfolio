@@ -74,6 +74,30 @@ export default function EditorialHero() {
                 VIEW BADGE <span aria-hidden="true">↗</span>
               </a>
             </div>
+            <div className="hero-credential">
+              <a
+                className="hero-credential-badge"
+                href="https://academy.claude.com/verify/da98b6dc5a518954e0702e2c8b21777b3"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Verify Adam Mbori's Introduction to Model Context Protocol badge"
+              >
+                <span className="hero-credential-mark" aria-hidden="true">MCP</span>
+                <span className="hero-credential-copy">
+                  <strong>MODEL CONTEXT PROTOCOL</strong>
+                  <small>CLAUDE ACADEMY</small>
+                </span>
+              </a>
+              <a
+                className="hero-credential-document"
+                href="/claude-academy-introduction-to-model-context-protocol-badge.pdf"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View Adam Mbori's Introduction to Model Context Protocol badge PDF"
+              >
+                VIEW BADGE <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
           <p className="hero-role">
             <TypewriterText
