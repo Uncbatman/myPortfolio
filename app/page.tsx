@@ -102,12 +102,11 @@ export default function Home() {
             <div>
               <p className="section-eyebrow">WEBSITE DESIGN / DIGITAL GROWTH</p>
               <h2 className="growth-solutions-heading" id="growth-solutions-title">
-                Help your business<br />grow online.
+                Got a website?
               </h2>
             </div>
             <div className="growth-solutions-card">
               <p className="aside-label">MY BUSINESS</p>
-              <h3>Growth Solutions by Adam</h3>
               <p className="paragraph-panel growth-solutions-copy">
                 Growth Solutions creates clear, expressive websites and digital experiences that help small businesses attract customers, communicate their value, and take the next step confidently.
               </p>
