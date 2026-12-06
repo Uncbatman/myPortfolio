@@ -57,7 +57,7 @@ export default function Home() {
               <p className="paragraph-panel growth-solutions-copy">
                 Growth Solutions creates clear, expressive websites and digital experiences that help small businesses attract customers, communicate their value, and take the next step confidently.
               </p>
-              <p className="growth-solutions-status">I&apos;m currently building my website.</p>
+              <p className="growth-solutions-status">I&apos;m currently building my company.</p>
               <a
                 className="growth-solutions-link"
                 href="https://growth-solutions-indol.vercel.app/"
