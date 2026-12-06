@@ -14,9 +14,8 @@ export default function EditorialHero() {
           </a>
           <div className="nav-links">
             <a href="#about">ABOUT</a>
-            <a href="#data-analyst">DATA</a>
             <a href="#growth-solutions">GROWTH</a>
-            <a href="#work">WORK</a>
+            <a href="#data-analyst">DATA</a>
             <a href="#contact">CONTACT</a>
           </div>
           <ThemeToggle />

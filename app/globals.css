@@ -843,16 +843,22 @@ button:focus-visible {
 
 /* Growth Solutions */
 .growth-solutions-section {
-  min-height: 72vh;
-  min-height: 72svh;
   border-radius: 48px 48px 0 0;
   background: var(--paper);
   color: var(--ink);
-  padding: clamp(76px, 11vw, 156px) 0 clamp(90px, 12vw, 170px);
+  padding: clamp(64px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
 }
 
 .growth-solutions-section .section-shell {
-  min-height: inherit;
+  min-height: unset;
+}
+
+.growth-solutions-layout {
+  display: grid;
+  grid-template-columns: 2.6fr 1fr;
+  align-items: start;
+  gap: clamp(30px, 5vw, 84px);
+  margin-top: clamp(38px, 5vw, 70px);
 }
 
 .growth-solutions-index {
@@ -861,10 +867,9 @@ button:focus-visible {
 
 .growth-solutions-layout {
   display: grid;
-  grid-template-columns: 2.6fr 1fr;
-  align-items: start;
-  gap: clamp(30px, 5vw, 84px);
-  margin-top: clamp(58px, 8vw, 110px);
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 32px;
 }
 
 .growth-solutions-heading {
@@ -898,6 +903,14 @@ button:focus-visible {
   line-height: 1.75;
 }
 
+.growth-solutions-status {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-family: var(--font-shadows), cursive;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.5;
+}
+
 .growth-solutions-link {
   display: inline-flex;
   align-items: center;
@@ -923,8 +936,8 @@ button:focus-visible {
 
   .growth-solutions-layout {
     grid-template-columns: 1fr;
-    gap: 36px;
-    margin-top: 46px;
+    gap: 28px;
+    margin-top: 32px;
   }
 
   .growth-solutions-heading {

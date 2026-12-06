@@ -1,6 +1,4 @@
 import EditorialHero from "./EditorialHero";
-import BuildLab from "./BuildLab";
-import WebsiteDemo from "./WebsiteDemo";
 
 export default function Home() {
   return (
@@ -35,14 +33,39 @@ export default function Home() {
               <li><span>03</span> Get outdoors</li>
               <li><span>04</span> Move / train</li>
             </ul>
-            <div className="about-business">
-              <span>ALSO BUILDING</span>
-              <a href="https://growth-solutions-indol.vercel.app/" target="_blank" rel="noreferrer">
-                Growth Solutions <span aria-hidden="true">↗</span>
-              </a>
-              <p className="paragraph-panel">My business has its own home on the web; this space is about me and the things I love building.</p>
-            </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="growth-solutions-section page-section" id="growth-solutions" aria-labelledby="growth-solutions-title">
+        <div className="section-shell">
+          <div className="section-index growth-solutions-index">
+            <span>02</span>
+            <span>GROWTH SOLUTIONS</span>
+          </div>
+          <div className="growth-solutions-layout">
+            <div>
+              <p className="section-eyebrow">WEBSITE DESIGN / DIGITAL GROWTH</p>
+              <h2 className="growth-solutions-heading" id="growth-solutions-title">
+                Got a website?
+              </h2>
+            </div>
+            <div className="growth-solutions-card">
+              <p className="aside-label">MY BUSINESS</p>
+              <p className="paragraph-panel growth-solutions-copy">
+                Growth Solutions creates clear, expressive websites and digital experiences that help small businesses attract customers, communicate their value, and take the next step confidently.
+              </p>
+              <p className="growth-solutions-status">I&apos;m currently building my company.</p>
+              <a
+                className="growth-solutions-link"
+                href="https://growth-solutions-indol.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                VISIT GROWTH SOLUTIONS <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -50,7 +73,7 @@ export default function Home() {
         <div className="section-shell">
           <div className="data-analyst-heading">
             <div className="section-index">
-              <span>02</span>
+              <span>03</span>
               <span>DATA ANALYSIS</span>
             </div>
             <div>
@@ -92,58 +115,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="growth-solutions-section page-section" id="growth-solutions" aria-labelledby="growth-solutions-title">
-        <div className="section-shell">
-          <div className="section-index growth-solutions-index">
-            <span>03</span>
-            <span>GROWTH SOLUTIONS</span>
-          </div>
-          <div className="growth-solutions-layout">
-            <div>
-              <p className="section-eyebrow">WEBSITE DESIGN / DIGITAL GROWTH</p>
-              <h2 className="growth-solutions-heading" id="growth-solutions-title">
-                Got a website?
-              </h2>
-            </div>
-            <div className="growth-solutions-card">
-              <p className="aside-label">MY BUSINESS</p>
-              <p className="paragraph-panel growth-solutions-copy">
-                Growth Solutions creates clear, expressive websites and digital experiences that help small businesses attract customers, communicate their value, and take the next step confidently.
-              </p>
-              <a
-                className="growth-solutions-link"
-                href="https://growth-solutions-indol.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                VISIT GROWTH SOLUTIONS <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="work-section page-section" id="work" aria-labelledby="work-title">
-        <div className="section-shell work-heading">
-          <div className="section-index">
-            <span>04</span>
-            <span>INTERACTIVE WEBSITE PREVIEW</span>
-          </div>
-          <div className="work-title-row">
-            <h2 className="editorial-heading" id="work-title">See what your site<br />could become.</h2>
-            <p className="paragraph-panel">Enter a business name and compare six distinct directions for a polished small-business website. When one feels right, ask me for a free preview of your own.</p>
-          </div>
-        </div>
-        <div className="section-shell">
-          <WebsiteDemo />
-          <BuildLab />
-        </div>
-      </section>
-
       <section className="contact-section page-section" id="contact" aria-labelledby="contact-title">
         <div className="section-shell contact-layout">
           <div className="section-index">
-            <span>05</span>
+            <span>04</span>
             <span>THE NEXT IDEA</span>
           </div>
           <div className="contact-copy">
