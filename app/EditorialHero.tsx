@@ -16,6 +16,7 @@ export default function EditorialHero() {
             <a href="#about">ABOUT</a>
             <a href="#growth-solutions">GROWTH</a>
             <a href="#data-analyst">DATA</a>
+            <a href="#work">WORK</a>
             <a href="#contact">CONTACT</a>
           </div>
           <ThemeToggle />

@@ -906,9 +906,12 @@ button:focus-visible {
 .growth-solutions-status {
   margin: 18px 0 0;
   color: var(--ink);
-  font-family: var(--font-shadows), cursive;
-  font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.5;
+  font-family: var(--font-editorial);
+  font-size: clamp(34px, 5.1vw, 74px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  max-width: 800px;
 }
 
 .growth-solutions-link {
