@@ -15,7 +15,7 @@ export default function EditorialHero() {
           <div className="nav-links">
             <a href="#about">ABOUT</a>
             <a href="#data-analyst">DATA</a>
-            <a href="#services">WHAT I DO</a>
+            <a href="#growth-solutions">GROWTH</a>
             <a href="#work">WORK</a>
             <a href="#contact">CONTACT</a>
           </div>
@@ -111,14 +111,6 @@ export default function EditorialHero() {
           <p className="hero-intro paragraph-panel">
             I design websites that work. More than that, I just love creating tools that help me work better, possibly you too. Reach out, let&apos;s see how we can help each other.
           </p>
-          <div className="hero-actions">
-            <a className="button button-light" href="https://wa.me/254792120237">
-              START A PROJECT <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button-quiet" href="#work">
-              EXPLORE SELECTED WORK <span aria-hidden="true">↓</span>
-            </a>
-          </div>
         </div>
 
         <div className="hero-bottomline">

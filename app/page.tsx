@@ -92,34 +92,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="services-section page-section" id="services" aria-labelledby="services-title">
+      <section className="growth-solutions-section page-section" id="growth-solutions" aria-labelledby="growth-solutions-title">
         <div className="section-shell">
-          <div className="services-heading-row">
-            <div className="section-index section-index-dark">
-              <span>03</span>
-              <span>WHAT I LOVE TO BUILD</span>
-            </div>
-            <p className="services-heading-note">WEB DESIGN / DIGITAL EXPERIENCES</p>
+          <div className="section-index growth-solutions-index">
+            <span>03</span>
+            <span>GROWTH SOLUTIONS</span>
           </div>
-          <div className="services-feature-layout">
-            <div className="services-heading-wrap">
-              <h2 className="services-heading" id="services-title">
-                Design-led.<br />Built to work.
+          <div className="growth-solutions-layout">
+            <div>
+              <p className="section-eyebrow">WEBSITE DESIGN / DIGITAL GROWTH</p>
+              <h2 className="growth-solutions-heading" id="growth-solutions-title">
+                Help your business<br />grow online.
               </h2>
             </div>
-            <article className="service-feature">
-              <div className="service-feature-meta">
-                <span>01 / MY FOCUS</span>
-                <span>DESIGN + DEVELOPMENT</span>
-              </div>
-              <h3 className="service-feature-title">Websites &amp; digital experiences</h3>
-              <p className="paragraph-panel service-feature-copy">
-                I build expressive, mobile-ready websites that make your offer clear and give customers an easy next step.
+            <div className="growth-solutions-card">
+              <p className="aside-label">MY BUSINESS</p>
+              <h3>Growth Solutions by Adam</h3>
+              <p className="paragraph-panel growth-solutions-copy">
+                Growth Solutions creates clear, expressive websites and digital experiences that help small businesses attract customers, communicate their value, and take the next step confidently.
               </p>
-              <a className="service-feature-link" href="#work">
-                EXPLORE THE INTERACTIVE PREVIEW <span aria-hidden="true">↗</span>
+              <a
+                className="growth-solutions-link"
+                href="https://growth-solutions-indol.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                VISIT GROWTH SOLUTIONS <span aria-hidden="true">↗</span>
               </a>
-            </article>
+            </div>
           </div>
         </div>
       </section>

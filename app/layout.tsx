@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Kanit } from "next/font/google";
+import { Kanit, Shadows_Into_Light } from "next/font/google";
 import PortfolioLoader from "./PortfolioLoader";
 import "./globals.css";
 
@@ -8,6 +8,13 @@ const kanit = Kanit({
   variable: "--font-kanit",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const shadowsIntoLight = Shadows_Into_Light({
+  variable: "--font-shadows",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -40,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${kanit.variable} h-full antialiased`}
+      className={`${kanit.variable} ${shadowsIntoLight.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body>
